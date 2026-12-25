@@ -1,0 +1,21 @@
+
+PLAY [Configure Production Web Server] *****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [web1]
+
+TASK [Update apt cache and install base packages] ******************************
+ok: [web1]
+
+TASK [Install Docker Engine packages] ******************************************
+ok: [web1]
+
+TASK [Ensure Nginx service is started] *****************************************
+ok: [web1]
+
+TASK [Deploy custom Nginx configuration template] ******************************
+ok: [web1]
+
+PLAY RECAP *********************************************************************
+web1                       : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

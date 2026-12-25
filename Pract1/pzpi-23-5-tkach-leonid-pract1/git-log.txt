@@ -1,0 +1,10 @@
+*   d77f0fa (HEAD -> main) merge: add logger feature
+|\  
+| * 2531820 (feature/add-logger) feat: add console logger
+|/  
+*   145ebf9 fix: resolve merge conflict in config
+|\  
+| * 5f706ca (feature/config) feat: set staging environment on feature branch
+* | 6577d55 fix: set production environment on main
+|/  
+* 7496e22 chore: initial project files

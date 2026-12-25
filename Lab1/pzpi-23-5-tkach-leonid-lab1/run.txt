@@ -1,0 +1,58 @@
+===== 1. dirs and app.conf =====
+--- grep ---
+ENVIRONMENT=production
+LOG_LEVEL=debug
+total 12
+drwxr-xr-x 2 root root 4096 Dec 24 15:48 app
+lrwxrwxrwx 1 root root   29 Dec 24 15:48 app.log -> /root/devops_lab/logs/app.log
+drwxr-xr-x 2 root root 4096 Dec 24 15:48 config
+drwxr-xr-x 2 root root 4096 Dec 24 15:48 logs
+===== 2. users and permissions =====
+uid=1000(devuser) gid=1001(devuser) groups=1001(devuser),1000(devops_team)
+drwxr-x--- 5 devuser devops_team 4096 Dec 24 15:48 /root/devops_lab
+drwxr-x--- devuser devops_team /root/devops_lab
+===== 3. background process =====
+--- ps ---
+===== 3. background process =====
+root       498  1.9  0.0   3776  2720 ?        S    15:49   0:00 /bin/bash /root/timestamp_writer.sh
+PID=488
+===== top =====
+top - 15:49:03 up 0 min,  0 user,  load average: 1.77, 0.52, 0.18
+Tasks:   6 total,   1 running,   5 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us, 16.7 sy,  0.0 ni, 83.3 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   7836.8 total,   5264.1 free,   1324.2 used,   1460.0 buff/cache     
+MiB Swap:   1024.0 total,   1024.0 free,      0.0 used.   6512.6 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+  508 root      20   0    8360   4424   2440 R   6.2   0.1   0:00.01 top
+  488 root      20   0    3776   2744   2464 S   0.0   0.0   0:00.09 bash
+  498 root      20   0    3776   2720   2464 S   0.0   0.0   0:00.02 timestamp+
+    1 root      20   0    2232   1116   1024 S   0.0   0.0   0:00.00 sleep
+  501 root      20   0    2232   1116   1024 S   0.0   0.0   0:00.00 sleep
+  509 root      20   0    2240   1060    968 S   0.0   0.0   0:00.00 head
+===== timestamp.log =====
+2026-12-24 15:49:01
+===== timestamp.log before kill =====
+2026-12-24 15:49:01
+2026-12-24 15:49:06
+2026-12-24 15:49:11
+PID=498
+  PID CMD
+  498 /bin/bash /root/timestamp_writer.sh
+still_alive
+===== after kill =====
+524 bash -lc  sleep 6 echo "===== timestamp.log before kill =====" cat /root/devops_lab/logs/timestamp.log PID=$(pgrep -f "^/bin/bash /root/timestamp_writer.sh" | head -n 1) echo "PID=$PID" ps -p "$PID" -o pid,cmd kill -TERM "$PID" sleep 1 if kill -0 "$PID" 2>/dev/null; then echo still_alive; kill -KILL "$PID"; else echo stopped_by_sigterm; fi echo "===== after kill =====" pgrep -af timestamp_writer || echo writer_gone echo "===== 4. logs and find =====" if command -v journalctl >/dev/null; then journalctl -n 20 --no-pager; else echo "journalctl ?? ???????????????????? ??????????, systemd ???? ??????????????????"; ls -la /var/log; fi echo -n "conf files in /etc: " find /etc -type f -name "*.conf" | wc -l echo "===== umask demo =====" umask 
+===== 4. logs and find =====
+journalctl у контейнері немає, systemd не запущений
+total 32
+drwxr-xr-x 1 root root  4096 Dec 24 15:48 .
+drwxr-xr-x 1 root root  4096 Dec 18 00:00 ..
+drwxr-xr-x 1 root root  4096 Dec 24 15:48 apt
+-rw-rw---- 1 root utmp     0 Dec 18 00:00 btmp
+-rw-r--r-- 1 root root 11680 Dec 24 15:48 dpkg.log
+-rw-r--r-- 1 root root     0 Dec 18 00:00 faillog
+-rw-rw-r-- 1 root utmp     0 Dec 18 00:00 lastlog
+-rw-rw-r-- 1 root utmp     0 Dec 18 00:00 wtmp
+conf files in /etc: 28
+===== umask demo =====
+0022

@@ -1,0 +1,7 @@
+.DS_Store
+materials/
+**/__pycache__/
+**/.terraform/
+**/terraform.tfstate
+**/terraform.tfstate.backup
+Lab4/id_ed25519

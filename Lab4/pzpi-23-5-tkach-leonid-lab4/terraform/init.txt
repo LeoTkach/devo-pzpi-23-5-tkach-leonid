@@ -1,0 +1,4 @@
+[0m[1mInitializing the backend...[0m
+
+[0m[1mInitializing provider plugins...[0m
+- Finding kreuzwerker/docker versions matching "~> 3.6.2"...

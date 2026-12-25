@@ -1,0 +1,9 @@
+server {
+    listen {{ server_port }};
+    server_name {{ app_domain }};
+
+    location / {
+        add_header Content-Type text/html;
+        return 200 '<h1>Configured via Ansible IaC! Domain: {{ app_domain }}</h1>';
+    }
+}

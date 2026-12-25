@@ -1,0 +1,10 @@
+[ERROR]: Task failed: Failed to create temporary directory. In some cases, you may have been able to authenticate and did not have permissions on the target directory. Consider changing the remote tmp path in ansible.cfg to a path rooted in "/tmp", for more error information use -vvv. Failed command was: ( umask 77 && mkdir -p "` echo /home/deployer/.ansible/tmp `"&& mkdir "` echo /home/deployer/.ansible/tmp/ansible-tmp-1798130017.441773-45715-162128068625981 `" && echo ansible-tmp-1798130017.441773-45715-162128068625981="` echo /home/deployer/.ansible/tmp/ansible-tmp-1798130017.441773-45715-162128068625981 `" ), exited with result 1
+Origin: <adhoc 'ping' task>
+
+{'action': 'ping', 'args': {}, 'timeout': 0, 'async_val': 0, 'poll': 15}
+
+web1 | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Task failed: Failed to create temporary directory. In some cases, you may have been able to authenticate and did not have permissions on the target directory. Consider changing the remote tmp path in ansible.cfg to a path rooted in \"/tmp\", for more error information use -vvv. Failed command was: ( umask 77 && mkdir -p \"` echo /home/deployer/.ansible/tmp `\"&& mkdir \"` echo /home/deployer/.ansible/tmp/ansible-tmp-1798130017.441773-45715-162128068625981 `\" && echo ansible-tmp-1798130017.441773-45715-162128068625981=\"` echo /home/deployer/.ansible/tmp/ansible-tmp-1798130017.441773-45715-162128068625981 `\" ), exited with result 1",
+    "unreachable": true
+}

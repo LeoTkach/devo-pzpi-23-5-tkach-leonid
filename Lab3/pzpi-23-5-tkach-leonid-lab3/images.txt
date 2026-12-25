@@ -1,0 +1,96 @@
+IMAGE                                           ID             DISK USAGE   CONTENT SIZE   EXTRA
+1django-web:latest                              96240a478c5d        353MB         66.6MB        
+alpine:3.20                                     d9e853e87e55       13.7MB         4.17MB        
+alpine:3.21                                     48b0309ca019       12.9MB         4.08MB        
+alpine:latest                                   5b10f432ef3d       13.6MB         4.29MB        
+caddy:2                                         4851e54a46b2         88MB         23.9MB   U    
+cloudflare/cloudflared:2025.8.1                 b77d84e8704d        101MB         27.1MB        
+curlimages/curl:8.10.1                          d9b4541e214b       35.4MB         9.92MB        
+debian:12                                       b67460dbc208        208MB         52.2MB   U    
+django_blog-web:latest                          163bf1b39290        272MB         53.7MB   U    
+docker/welcome-to-docker:latest                 c4d56c24da4f       22.9MB         6.35MB   U    
+dotnet-web:latest                               4f753adc5e92        388MB          102MB   U    
+hackathoncassini-api:latest                     226f23a36bd4       1.08GB          239MB   U    
+hackathoncassini-migrate:latest                 c4ea156e3ad5       1.08GB          239MB   U    
+hackathoncassini-worker:latest                  1a7f77bcc1dd       1.08GB          239MB   U    
+kkp-app:latest                                  66582ec05b5c       1.75GB          365MB   U    
+kkp-demo:latest                                 3d5c41304a35        1.8GB          376MB   U    
+kkp-dev:latest                                  2568c1ffa92d       2.09GB          441MB   U    
+kkp-jupyter:latest                              d2815708abfc       2.09GB          441MB   U    
+kkp-lint:latest                                 ba7a5ae49338       2.09GB          441MB   U    
+kkp-test:latest                                 bc6c0ff7236a       2.09GB          441MB   U    
+linuxserver/libreoffice:latest                  4a09ff2b3d3f       3.54GB          981MB        
+mcr.microsoft.com/azure-sql-edge:latest         902628a8be89       2.52GB          660MB   U    
+mcr.microsoft.com/dotnet/sdk:8.0                63ebabdcde24       1.25GB          311MB        
+mcr.microsoft.com/mssql/server:2022-latest      e07b9699a2b7       2.31GB          618MB   U    
+mongo:latest                                    d6566e93e6a9       1.26GB          324MB   U    
+mono:latest                                     34d816779b12        961MB          227MB        
+my-apache-alpine:v1                             7f5253dcc4d2       23.8MB          5.6MB        
+ngrok/ngrok:3.19.1-alpine                       752c581ffd40       68.3MB         16.2MB        
+ngrok/ngrok:3.30.0-alpine                       f368b1b588ce       46.3MB         12.8MB        
+ngrok/ngrok:3.33.0-alpine                       06f56f0a7994       46.3MB         12.8MB   U    
+node:20-alpine                                  fb4cd12c85ee        194MB         49.4MB        
+nosql--app:latest                               8dfed8d94b94        839MB          277MB   U    
+nosql--frontend:latest                          15d9dce5ffc7       1.67GB          366MB   U    
+postgis/postgis:16-3.4                          44126d872ac9        853MB          213MB   U    
+postgres:15                                     6eb0add3b77c        654MB          162MB   U    
+postgrest/postgrest:v14.8                       4173b72e0be2        588MB          133MB   U    
+pzpi-23-5-tkach-leonid-lab5-backend:latest      983186c09a00        288MB           63MB   U    
+pzpi-23-5-tkach-leonid-lab5-iot-client:latest   764dab66f097        224MB         48.7MB   U    
+redis:7-alpine                                  7f7d30b7fdd0       59.3MB         17.4MB   U    
+relikt-web:latest                               ce40adf9eb71        637MB          163MB   U    
+supabase/postgres-meta:v0.96.3                  f0f989656795        527MB         98.9MB   U    
+supabase/postgres:15.8.1.085                    af083ef64d04       2.92GB          637MB   U    
+supabase/storage-api:v1.48.26                   86487b496499       1.26GB          216MB   U    
+supabase/studio:2026.04.27-sha-5f60601          ce3bb53c1cad       1.54GB          308MB   U    
+vet-clinic-website-backend:latest               7fa396b16761        983MB          219MB   U    
+vet-clinic-website-frontend:latest              6523640c79a7       4.81GB         1.37GB   U    
+welcome-to-docker:latest                        3671067793bf        440MB          122MB   U    
+my-apache-alpine:v1 23.8MB
+httpd:2.4 208MB
+debian:12 208MB
+hackathoncassini-worker:latest 1.08GB
+hackathoncassini-migrate:latest 1.08GB
+hackathoncassini-api:latest 1.08GB
+redis:7-alpine 59.3MB
+caddy:2 88MB
+relikt-web:latest 637MB
+postgres:15 654MB
+kkp-demo:latest 1.8GB
+dotnet-web:latest 388MB
+nosql--frontend:latest 1.67GB
+nosql--app:latest 839MB
+kkp-jupyter:latest 2.09GB
+kkp-lint:latest 2.09GB
+kkp-test:latest 2.09GB
+kkp-dev:latest 2.09GB
+kkp-app:latest 1.75GB
+vet-clinic-website-frontend:latest 4.81GB
+vet-clinic-website-backend:latest 983MB
+mcr.microsoft.com/dotnet/sdk:8.0 1.25GB
+django_blog-web:latest 272MB
+linuxserver/libreoffice:latest 3.54GB
+1django-web:latest 353MB
+mongo:latest 1.26GB
+mcr.microsoft.com/mssql/server:2022-latest 2.31GB
+supabase/studio:2026.04.27-sha-5f60601 1.54GB
+alpine:3.20 13.7MB
+alpine:3.21 12.9MB
+node:20-alpine 194MB
+alpine:latest 13.6MB
+supabase/storage-api:v1.48.26 1.26GB
+supabase/postgres-meta:v0.96.3 527MB
+postgrest/postgrest:v14.8 588MB
+pzpi-23-5-tkach-leonid-lab5-backend:latest 288MB
+pzpi-23-5-tkach-leonid-lab5-iot-client:latest 224MB
+welcome-to-docker:latest 440MB
+cloudflare/cloudflared:2025.8.1 101MB
+docker/welcome-to-docker:latest 22.9MB
+supabase/postgres:15.8.1.085 2.92GB
+postgis/postgis:16-3.4 853MB
+curlimages/curl:8.10.1 35.4MB
+mcr.microsoft.com/azure-sql-edge:latest 2.52GB
+mono:latest 961MB
+ngrok/ngrok:3.30.0-alpine 46.3MB
+ngrok/ngrok:3.33.0-alpine 46.3MB
+ngrok/ngrok:3.19.1-alpine 68.3MB

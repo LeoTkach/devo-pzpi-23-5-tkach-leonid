@@ -1,0 +1,90 @@
+МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ
+ 
+ХАРКІВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ РАДІОЕЛЕКТРОНІКИ
+ 
+Кафедра «Програмна інженерія»
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ЗВІТ
+з лабораторної роботи №2
+з дисципліни «Технології DevOps»
+ 
+ 
+ 
+ 
+Виконав:
+ст. гр. ПЗПІ-23-5
+Ткач Л. Я.
+Прийняв:
+Сокорчук І.
+Харків 2026
+
+1 OPENCART 3.0 НА LAMP У DEBIAN
+ 
+1.1 Мета роботи
+Поставити стек LAMP і розгорнути OpenCart 3.0.3.8. Працював у контейнері  
+debian:10.  Звичайні  дзеркала  Buster  уже  в  архіві,  тому  sources.list  переписав  на 
+archive.debian.org.
+ 
+1.2 Пакети і служби
+Поставив  apache2,  mariadb-server  і  php7.3  з  потрібними  модулями.  Окремо 
+доставив  php7.3-fpm,  gd,  mysql,  mbstring,  zip,  xml  і  libapache2-mod-php7.3.  php  -v 
+показав PHP 7.3.31. Apache 2.4.59. MariaDB 10.3.39.
+systemctl у контейнері немає, служби підняв через service mysql start і service  
+apache2 start. mysqladmin status відповів, що сервер живий. apache2 status теж показав  
+running.
+ 
+1.3 База і Apache
+У MariaDB створив базу opencart і користувача Lv-2026DevOps з тим самим  
+паролем, як у методичці. Права видав і для localhost, і для %. SHOW DATABASES  
+показав opencart.
+У apache2.conf замінив AllowOverride None на AllowOverride All, попередньо  
+зробив копію файлу. Увімкнув rewrite, proxy_fcgi і конфіг php7.3-fpm. Після рестарту  
+Apache знову відповідав на 80 порт.
+ 
+1.4 OpenCart
+Архів  3.0.3.8  завантажив  з  GitHub,  каталог  upload  переніс  у  
+/var/www/html/opencart. З шаблонів зробив config.php і admin/config.php. Власником  
+поставив www-data.
+Майстер установки відкрив на http://127.0.0.1:18082/opencart/install/. На третьому 
+кроці  вказав  localhost,  базу  opencart,  користувача  Lv-2026DevOps,  адміна  admin  і 
+пароль Lv-2026DevOps. Четвертий крок написав Installation complete.
+Після цього каталог install видалив. Повторний запит на /opencart/install/ дав 404.  
+Вітрина відкривається як Your Store, адмінка показує форму входу.
+
+Рисунок 2.1 - Головна сторінка магазину після установки
+ 
+Рисунок 2.2 - Форма входу в адмінку OpenCart
+ 
+1.5 Відповіді на контрольні питання
+LAMP це Linux, Apache, MySQL або MariaDB і PHP. Модуль libapache2-mod-php 
+крутить  PHP  всередині  процесу  Apache.  PHP-FPM  тримає  окремий  пул  процесів, 
+Apache лише передає йому запит.
+AllowOverride All дозволяє .htaccess змінювати правила каталогу. OpenCart цим  
+користується.  Власник  www-data  потрібен,  щоб  вебсервер  міг  писати  кеш,  логи  і 
+картинки.
+
+Каталог install після установки прибирають, щоб сторонній не запустив майстер  
+ще раз. Користувача створюють через CREATE USER, права дають через GRANT  
+ALL PRIVILEGES.
+ 
+Висновки
+На  Debian  10  підняв  Apache,  MariaDB  і  PHP  7.3.  OpenCart  пройшов  веб-
+установку, вітрина і адмінка відкриваються. Каталог install після цього прибраний.
+
+ПЕРЕЛІК ВИКОРИСТАНИХ ДЖЕРЕЛ
+ 
+1.  OpenCart  Documentation.  URL:  https://docs.opencart.com/  (дата  звернення: 
+25.12.2026).
+2.  Apache  HTTP  Server  2.4.  URL:  https://httpd.apache.org/docs/2.4/  (дата  
+звернення: 25.12.2026).
+3. MariaDB Documentation. URL: https://mariadb.com/kb/en/documentation/ (дата  
+звернення: 25.12.2026).
+4. Сокорчук І. П. Методичні вказівки до лабораторної роботи № 2 з дисципліни  
+«Технології DevOps». Харків : ХНУРЕ, 2026.

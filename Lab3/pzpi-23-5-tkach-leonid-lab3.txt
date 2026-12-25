@@ -1,0 +1,107 @@
+МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ
+ 
+ХАРКІВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ РАДІОЕЛЕКТРОНІКИ
+ 
+Кафедра «Програмна інженерія»
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ЗВІТ
+з лабораторної роботи №3
+з дисципліни «Технології DevOps»
+ 
+ 
+ 
+ 
+Виконав:
+ст. гр. ПЗПІ-23-5
+Ткач Л. Я.
+Прийняв:
+Сокорчук І.
+Харків 2026
+
+1 DOCKER ОБРАЗ APACHE НА ALPINE
+ 
+1.1 Мета роботи
+Зібрати свій образ з Apache на Alpine, прокинути порт і зберегти логи на хост  
+через bind mount.
+ 
+1.2 Файли
+У public_html поклав index.html з ПІБ і групою та окрему сторінку 404.html. У  
+Dockerfile базовий образ alpine:3.20. Пакети ставлю одним RUN через apk add --no-
+cache. Apache стартує командою httpd -D FOREGROUND, інакше контейнер одразу  
+завершиться.
+ 
+FROM alpine:3.20
+LABEL maintainer="Tkach Leonid <leonid.tkach@nure.ua>"
+RUN apk add --no-cache apache2 \
+    && mkdir -p /run/apache2 /var/www/localhost/htdocs
+COPY public_html/ /var/www/localhost/htdocs/
+RUN echo "ErrorDocument 404 /404.html" >> /etc/apache2/httpd.conf
+ENV SERVER_NAME=localhost
+EXPOSE 80
+CMD ["httpd", "-D", "FOREGROUND"]
+ 
+ 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>DevOps Lab 3</title>
+</head>
+<body>
+  <h1>Ткач Леонід Ярославович</h1>
+  <p>Група ПЗПІ-23-5</p>
+  <p>Вебсервер Apache в контейнері Alpine працює.</p>
+</body>
+</html>
+ 
+1.3 Збірка і запуск
+docker build -t my-apache-alpine:v1 . пройшов без помилок. Мій образ важить 23.8 
+МБ. Офіційний httpd:2.4 важить 208 МБ.
+
+Рисунок 3.1 - Розмір свого образу і офіційного httpd
+ 
+Порт 8080 на машині вже був зайнятий, тому контейнер відкрив на 18080. curl  
+на головну повернув HTML з прізвищем і групою. Запит /missing віддав мою сторінку  
+404.
+Рисунок 3.2 - Сторінка з контейнера
+ 
+1.4 Том і процеси
+Другий контейнер запустив з томом ./host_logs:/var/log/apache2 на порту 8081.  
+Після двох запитів у каталозі з'явились access.log і error.log.
+Рисунок 3.3 - access.log на хості після bind mount
+ 
+docker exec web_server ps aux показав головний процес httpd -D FOREGROUND і 
+робочі процеси apache. Після перевірки контейнери зупинив і видалив.
+
+1.5 Відповіді на контрольні питання
+Alpine маленький, тому образ легший і в ньому менше зайвих пакетів. CMD  
+задає команду за замовчуванням, ENTRYPOINT задає сам виконуваний файл. Якщо  
+вказати обидва, CMD стає аргументами для ENTRYPOINT.
+Без  FOREGROUND  Apache  іде  в  фон,  Docker  бачить,  що  головний  процес 
+закінчився, і гасить контейнер. Bind mount чіпляє каталог хоста. Named volume живе в  
+Docker і зручний, коли шлях на хості не важливий.
+apk add і очищення кешу краще тримати в одному RUN, щоб шар не роздувався  
+проміжними файлами.
+ 
+Висновки
+З Alpine зібрав робочий образ Apache розміром 23.8 МБ. Сайт відкривається, 404 
+своя, логи з bind mount лишаються на хості.
+
+ПЕРЕЛІК ВИКОРИСТАНИХ ДЖЕРЕЛ
+ 
+1.  Dockerfile  best  practices.  URL:  
+https://docs.docker.com/develop/develop-images/dockerfile_best-practices/  (дата  
+звернення: 25.12.2026).
+2.  Alpine  Package  Keeper.  URL:  
+https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper (дата звернення: 25.12.2026).
+3.  Apache  HTTP  Server  2.4.  URL:  https://httpd.apache.org/docs/2.4/  (дата  
+звернення: 25.12.2026).
+4. Сокорчук І. П. Методичні вказівки до лабораторної роботи № 3 з дисципліни  
+«Технології DevOps». Харків : ХНУРЕ, 2026.
